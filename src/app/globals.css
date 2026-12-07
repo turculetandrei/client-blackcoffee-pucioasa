@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Their palette, played loud: matte black, the charcoal wall, counter white,
+   and the gold of the sunburst mirror (plus the red of their A-frame, sparingly). */
+@theme {
+  --color-night: #141211;      /* matte black cups */
+  --color-coal: #2b2826;       /* the charcoal wall */
+  --color-coal-2: #3a3633;
+  --color-cream: #f3ece0;      /* whitewashed counter */
+  --color-paper: #e9dfcd;
+  --color-ink: #141211;
+  --color-gold: #e2ae3a;       /* sunburst gold, as a block colour */
+  --color-gold-soft: #f2c95e;  /* gold text on dark */
+  --color-ember: #c0392b;      /* their red chalkboard sign */
+
+  --font-display: var(--nf-display), "Arial Narrow", system-ui, sans-serif;
+  --font-hand: var(--nf-hand), "Comic Sans MS", cursive;
+  --font-logo: var(--nf-logo), Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  background: var(--color-night);
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* The big squeezed uppercase headline voice */
+.cond {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
+  font-variation-settings: "opsz" 96;
+}
+
+/* Handwritten notes */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Film grain: one small PNG tile, no blend mode. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.22;
+  background: url("/grain.png");
+}
+
+/* Below-the-fold sections: skip style/layout/paint until they approach the viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* Open-now lamp */
+.lamp {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-coal-2);
+}
+.lamp[data-on="true"] {
+  background: #5fd38a;
+  box-shadow: 0 0 0 3px rgba(95, 211, 138, 0.2), 0 0 12px rgba(95, 211, 138, 0.7);
+}
+.lamp[data-on="false"] {
+  background: var(--color-ember);
+}
+
+/* Placeholder marker: visible on purpose, this is a pitch demo */
+.ph {
+  text-decoration: underline dashed currentColor;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+.tag-ph {
+  display: inline-block;
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  padding: 0 0.35em;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+/* Hero copy settles in after the rays fan out. Transform only: never hides the text. */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+.hero-still {
+  animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes settle {
+  from { transform: scale(1.06); }
+  to { transform: none; }
+}
+
+/* Polaroid frame */
+.polaroid {
+  background: #fbf7ef;
+  padding: 10px 10px 44px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Horizontal carousel without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
